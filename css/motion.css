@@ -1,0 +1,47 @@
+/* ==========================================================
+   motion.css　捲動場景與轉場
+   html.mo 由 motion.js 加上：代表使用者沒有要求減少動態
+   沒有 .mo 時，所有內容都是靜態、完整可讀
+   ========================================================== */
+
+/* 靜態版：沉默的四年直接排開，留很多空白 */
+.silence{padding:0}
+.silence .stage{padding:clamp(88px,14vw,200px) var(--gut)}
+.silence canvas{display:none}
+/* Silence 這個字自己變瘦：聲音沒了，字重從 900 掉到 100 */
+.hush{--w:500;font:400 clamp(96px,25vw,300px)/.8 var(--disp);font-weight:var(--w);letter-spacing:-.01em;margin-bottom:clamp(56px,10vw,140px)}
+.beats{display:grid;gap:clamp(72px,14vw,200px);max-width:1440px;margin-inline:auto}
+.beats b{display:block;font:200 clamp(110px,17vw,270px)/.8 var(--disp);letter-spacing:-.01em}
+.beats b i{font:200 .52em/1 var(--sans);margin-inline-start:.1em}
+.beats p{font:200 clamp(23px,2.7vw,42px)/1.6 var(--sans);margin-top:clamp(18px,2vw,30px)}
+.beats small{display:block;margin-top:14px;font-size:16px;max-width:30em}
+
+/* 動態版 */
+.mo .silence{height:520svh}
+.mo .silence .stage{position:sticky;top:0;height:100svh;padding:0;overflow:hidden}
+.mo .silence canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.mo .hush{position:absolute;left:var(--gut);bottom:3svh;margin:0;font-size:min(27vw,25svh)}
+.mo .beats{position:absolute;inset:0;display:block;padding-inline:var(--gut)}
+.mo .beats li{position:absolute;inset:calc(var(--bar) + 6svh) var(--gut) auto;opacity:0;visibility:hidden}
+
+.mo .exile{height:240svh;background:var(--ink)}
+.mo .exile .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.mo .face{position:absolute;inset:0}
+.mo .face.ink{clip-path:inset(100% 0 0 0)}
+
+@media(min-width:768px){
+  .mo .tl-pin{position:sticky;top:0;height:100svh;padding-top:var(--bar)}
+  .mo .tl-view{overflow:hidden}
+  .mo .tl{padding-bottom:0}
+}
+
+/* 換章：畫面像百葉窗一樣由下往上刷過 (View Transitions API) */
+::view-transition-old(root){animation:hold .7s both}
+::view-transition-new(root){animation:wipe .7s cubic-bezier(.7,0,.2,1) both}
+::view-transition-group(stage){animation-duration:.5s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+@keyframes hold{to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}
+}

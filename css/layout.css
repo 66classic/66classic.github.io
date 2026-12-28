@@ -1,0 +1,267 @@
+/* ==========================================================
+   layout.css　各區塊版面。先寫手機，再往上加寬
+   斷點：768 / 1024 / 1440
+   ========================================================== */
+
+/* ---- 首頁：名字是橫樑，鐘掛在下面 ---- */
+.hero{min-height:100svh;padding:calc(var(--bar) + 18px) var(--gut) 24px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.name{position:relative;font:560 24vw/.8 var(--disp);letter-spacing:-.012em;white-space:nowrap;user-select:none;-webkit-user-select:none;margin-inline-start:-.012em}
+.name .sr{position:absolute;opacity:0}
+.name .sl{display:block;will-change:transform}
+.name .sl+.sl{position:absolute;inset:0}
+.hz{display:flex;align-items:baseline;gap:.6em;font:var(--thin) clamp(38px,3.9vw,68px)/1.2 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.hz>*{flex:none}
+.hz small{font:500 clamp(24px,2vw,34px)/1 var(--disp);color:var(--fg);letter-spacing:.01em}
+.thesis{font:900 clamp(17px,1.35vw,21px)/1.6 var(--sans);letter-spacing:.05em;margin-block:14px 6px}
+.hl{line-height:1.8;margin-bottom:20px}
+.hint{margin-top:14px;font-size:14px;line-height:1.75;color:var(--mute)}
+.bell{position:relative;height:min(86vw,56svh);min-height:310px}
+.bell canvas{position:absolute;inset:0;width:100%;height:calc(100% - 30px);cursor:pointer;touch-action:pan-y}
+.bell figcaption{position:absolute;inset:auto 0 0;font-size:14px;line-height:1.6;color:var(--mute);white-space:nowrap}
+.bell figcaption .no{margin-inline-end:.6em}
+.bell-l a{position:absolute;display:flex;align-items:center;gap:.5em;height:28px;padding-inline:6px;transform:translateY(-50%);font:900 14px/1 var(--sans);text-decoration:none;white-space:nowrap;visibility:hidden}
+.bell-l b{font:500 22px/1 var(--disp)}
+.bell-l a:hover span{text-decoration:underline}
+@media(max-width:1023px){.bell{order:2;margin-top:10px}.hero-t{order:3;margin-top:18px}}
+@media(min-width:768px) and (max-width:1023px){.bell{height:min(78vw,56svh);min-height:330px}.hero-t{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}.hero-t :is(.hz,.thesis){grid-column:1}.hero-t :is(.hl,.btn,.hint){grid-column:2}.hero-t .hl{grid-row:1/3}.hero-t .btn{justify-self:start}}
+@media(min-width:1024px){
+  .hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px;min-height:max(680px,100svh)}
+  .name{grid-column:1/-1}
+  .hero-t{align-self:end}
+  .bell{height:auto;min-height:max(46svh,380px);margin-top:14px}
+}
+
+/* ---- 入門 ---- */
+.cols{display:grid;gap:28px;margin-top:clamp(32px,5vw,72px)}
+.cols>p{max-width:40em}
+.key{display:grid;gap:14px;align-content:start}
+.key>div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+@media(min-width:1024px){.cols{grid-template-columns:5fr 4fr 3fr;gap:clamp(32px,5vw,80px)}}
+
+/* ---- 年表：手機直排，平板以上橫向 ---- */
+.tl{padding-block:0 clamp(72px,9vw,120px)}
+.tl figcaption{margin-bottom:24px}
+.tl-track li{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:14px var(--gut);border-top:1px solid var(--line)}
+.tl-track b{font:500 34px/1 var(--disp)}
+.tl-track p{line-height:1.65;text-wrap:balance}
+.tl-track .w{font-weight:900}
+.tl-track .hit{background:var(--sig);color:var(--on-sig)}
+@media(min-width:768px){
+  .tl-pin{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .tl-view{overflow-x:auto;scrollbar-width:thin}
+  .tl-track{display:flex;width:max-content;padding-inline:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)))}
+  .tl-track li{display:flex;flex-direction:column;width:clamp(200px,16vw,250px);height:min(50svh,430px);padding:18px 18px 22px;border:0;border-inline-start:1px solid var(--line);justify-content:space-between}
+  .tl-track li b{font-size:clamp(64px,6.6vw,112px);font-weight:200;line-height:.86}
+  .tl-track li:nth-child(even):not(.hit){flex-direction:column-reverse}
+  .tl-track .hit{width:clamp(230px,19vw,300px)}
+  .tl-track .hit b{font-weight:800}
+}
+
+/* ---- 幕 ---- */
+.act-g{display:grid;gap:clamp(32px,5vw,64px)}
+.prose{display:grid;gap:1.1em;max-width:42em}
+.art figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.art figcaption span{margin-inline-start:.7em}
+.frame{overflow:hidden}
+.frame img{width:100%}
+.frame img.is-photo{filter:grayscale(1) contrast(1.05);object-fit:cover;aspect-ratio:4/3}
+.bleed .frame{height:clamp(320px,62vw,86svh)}
+.bleed .frame img,.bleed .frame img.is-photo{height:100%;aspect-ratio:auto;object-fit:cover}
+.bleed figcaption{padding-inline:var(--gut)}
+.act3{padding-top:0}.act3 .art{margin-bottom:clamp(64px,8vw,120px)}
+@media(min-width:1024px){
+  .act-g{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .act-h,.live{grid-column:1/-1}.act-g>.prose{grid-column:6/13}.portrait{grid-column:1/5}
+  .works,.six,.act-g>.full{grid-column:1/-1}
+}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+
+/* 可以彈的鋼琴 */
+.live{margin-top:clamp(8px,2vw,32px)}
+.live-c{position:relative}
+.live canvas{width:100%;touch-action:pan-y}
+.live-k{position:absolute;inset:auto 0 0;touch-action:none;cursor:pointer}
+.live figcaption{margin-top:16px;font-size:15px}
+.live figcaption b{font-weight:900;margin-inline-end:.8em}
+.only-l{display:none}
+@media(hover:hover) and (min-width:768px){.only-l{display:inline}.only-s{display:none}}
+
+/* 作品列：滑過去整列反轉，字變粗 */
+.works{border-bottom:1px solid var(--line)}
+.works li{display:grid;grid-template-columns:54px 1fr;gap:2px 12px;align-items:baseline;padding:14px 0 16px;border-top:1px solid var(--line);transition:background .18s ease-out,color .18s ease-out,padding .18s ease-out}
+.works b{font:500 22px/1 var(--disp)}
+.works span{font:300 clamp(42px,6.4vw,104px)/1 var(--disp);letter-spacing:-.01em;transition:font-weight .25s ease-out}
+.works small{grid-column:2;display:flex;flex-wrap:wrap;gap:0 1em}
+.works strong{font-weight:900;color:var(--fg);letter-spacing:.03em}
+@media(min-width:768px){.works li{grid-template-columns:110px 1fr auto}.works small{grid-column:auto;justify-content:flex-end}}
+@media(hover:hover){.works li:hover{background:var(--fg);color:var(--bg);padding-inline:20px}.works li:hover span{font-weight:800}.works li:hover :is(small,strong){color:inherit}}
+
+/* ---- 協奏曲章節 ---- */
+.con{padding-top:clamp(64px,8vw,120px)}
+.chap-g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;margin-top:clamp(28px,4vw,64px);align-items:end}
+/* 巨大編號：字重跟著捲動從 100 長到 900 */
+.giant{--wt:760;font-family:var(--disp);font-weight:var(--wt);font-size:clamp(250px,76vw,320px);line-height:.72;letter-spacing:-.03em;min-width:.42em;white-space:nowrap;padding-top:.03em}
+/* 每一章自己的鐘：線的數目是他寫完時的歲數 */
+.cbell{display:block;width:100%;padding:0;background:none;border:0;color:inherit;cursor:pointer;text-align:start;font:400 14px/1.6 var(--sans)}
+.cbell canvas{width:100%;height:clamp(200px,58vw,250px)}
+.cbell>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7em;margin-top:8px;color:var(--mute)}
+.cbell b{font:800 52px/1 var(--disp);color:var(--sig)}
+.spec{grid-column:1/-1;font-size:15px;line-height:1.65;border-top:1px solid var(--fg);align-self:stretch}
+.spec>div{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-weight:900;letter-spacing:.04em}
+@media(min-width:768px){.spec{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.giant{font-size:min(52vw,460px)}.cbell canvas{height:min(38vw,330px)}}
+@media(min-width:1024px){
+  .chap-g{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);column-gap:24px}
+  .giant{font-size:min(44vw,600px)}.cbell canvas{height:min(31vw,430px)}
+  .spec{grid-column:auto;display:block;align-self:end}
+  #rhapsody .chap-g{grid-template-columns:minmax(0,5fr) minmax(0,3.6fr) minmax(0,3.4fr)}
+}
+.body{display:grid;gap:clamp(56px,7vw,104px)}
+header.chap+.body,.art+.body{margin-top:clamp(56px,8vw,120px)}
+.con>.art{margin-top:clamp(56px,8vw,112px)}
+.story{display:grid;gap:1.1em;font-size:clamp(17px,1.25vw,19px);line-height:1.95;justify-items:start}
+.story p:not(.tag,.thin){max-width:42em}.story .thin{max-width:24em;margin-bottom:.3em}
+@media(min-width:1024px){.story{padding-inline-start:calc((100% + 24px)/12*4)}}   /* 內文從第 5 欄開始 */
+.deep{display:grid;gap:20px;justify-items:start}
+.cards{display:grid;gap:0 24px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.cards article{border-top:1px solid var(--fg);padding:16px 0 28px}
+.cards h4{margin-bottom:6px}
+.ear{border-block:1px solid var(--line);padding-block:20px}
+.ear b{font-weight:700;margin-inline-end:1em}
+.ear,.ear p{max-width:none}
+
+/* ---- 流亡 ---- */
+.exile{padding:0}
+.face{display:grid;align-content:center;justify-items:center;gap:20px;min-height:70svh;padding:40px var(--gut);text-align:center}
+.yr{font:800 min(56vw,88svh)/.76 var(--disp);letter-spacing:-.02em}
+.ln{font:var(--thin) clamp(23px,3vw,46px)/1.5 var(--sans)}
+.six{display:grid;gap:0 24px}
+@media(min-width:560px){.six{grid-template-columns:1fr 1fr}}@media(min-width:768px){.six{grid-template-columns:repeat(3,1fr)}}@media(min-width:1280px){.six{grid-template-columns:repeat(6,1fr)}}
+.six li{border-top:1px solid var(--sig);padding:12px 0 20px;font-weight:900;font-size:16px}
+.six b{display:block;font:300 54px/1 var(--disp);color:var(--sig)}
+.end .big{font:var(--thin) clamp(23px,2.7vw,42px)/1.65 var(--sans);max-width:26em;margin-block:clamp(24px,3vw,48px) 28px}
+
+/* ---- 對照、傳說、聆聽 ---- */
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:14px 16px 14px 0;font-weight:400;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;font-weight:900;color:var(--mute);border-color:var(--fg)}
+tbody th{font-weight:900;font-size:17px}
+@media(max-width:767px){thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}tbody th,td{border:0;padding:3px 0}td{display:grid;grid-template-columns:64px 1fr}td::before{content:attr(data-l);color:var(--mute)}}
+#compare>.wrap{gap:clamp(40px,5vw,72px)}
+.myths{display:grid;gap:40px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.myths article{border-top:1px solid var(--fg);padding-top:18px}
+.say{margin-block:10px 8px;color:var(--mute)}.myths h3{font:var(--thin) clamp(25px,2.4vw,38px)/1.45 var(--sans);letter-spacing:.01em}.say b{font-weight:900;border:1px solid currentColor;padding:1px 6px;margin-inline-end:.7em;font-size:14px}
+.route{border-bottom:1px solid var(--line)}
+.route li{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.route b{font:300 64px/.8 var(--disp)}
+.route h3{font:var(--thin) clamp(23px,2.2vw,34px)/1.4 var(--sans);letter-spacing:.01em}
+.route .tag{grid-column:2;justify-self:start}
+@media(min-width:768px){.route li{grid-template-columns:110px 1fr auto}.route b{font-size:104px}.route .tag{grid-column:auto}}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.src{padding-bottom:64px}.src .zh{margin-bottom:.6em}
+.src ol{list-style:decimal;padding-inline-start:2.2em;margin-top:32px;columns:22rem;column-gap:48px;font-size:15px;line-height:1.7}
+.src li{break-inside:avoid;padding:4px 0 4px 6px;scroll-margin-top:90px}
+.src li::marker{font:400 13px var(--sans);color:var(--mute)}
+.src li:target{background:var(--sig);color:var(--on-sig)}
+.foot .wrap{display:grid;gap:40px;padding-block:32px 48px;border-top:1px solid var(--line)}
+.danish{font:400 clamp(48px,7vw,112px)/1 var(--disp);letter-spacing:-.01em}
+.block{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));border:1px solid var(--line);font:400 13px/1.5 var(--sans)}
+.block>div{padding:10px 12px;box-shadow:0 0 0 .5px var(--line)}
+.block dt{color:var(--mute)}
+@media(min-width:1024px){.foot .wrap{grid-template-columns:1fr auto;align-items:end}.block{grid-template-columns:repeat(5,auto)}}
+
+/* ==========================================================
+   Rev 03　小辭典、生平地圖、人物地圖、照片、名演奏版本
+   ========================================================== */
+#words>.wrap,#map>.wrap,#people>.wrap{gap:clamp(40px,5vw,72px)}
+
+/* 小辭典 */
+.glossary{display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.glossary>div{border-top:1px solid var(--fg);padding:16px 0 28px}
+.glossary dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7em;margin-bottom:6px}
+.glossary dt b{font:900 17px/1.6 var(--sans);letter-spacing:.03em}
+.glossary dt span{font:500 22px/1 var(--disp);color:var(--mute)}
+.glossary dd{margin:0}
+
+/* 生平地圖 */
+.map svg{width:100%;height:auto;overflow:visible}
+.map text{font-family:var(--sans)}
+.map a circle{transition:fill .18s ease-out}.map a:hover circle,.map a:focus-visible circle{fill:var(--fg)}
+@media(max-width:767px){.map .nm{display:none}}
+.places{display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-bottom:1px solid var(--line)}
+.places li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid var(--line)}
+.places b{font:300 54px/.8 var(--disp);color:var(--sig)}
+.places h3{display:flex;flex-wrap:wrap;gap:0 .6em;align-items:baseline}
+.places h3 a{text-decoration:none}.places h3 a:hover{text-decoration:underline}
+.places h3 span{font:500 20px/1 var(--disp);color:var(--mute)}
+.places .yr2{font:500 20px/1 var(--disp);margin-inline-end:.6em}
+
+/* 人物地圖：一條訊號色直線把人連到作品 */
+.people{display:grid;gap:40px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+@media(min-width:1280px){.people{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pcol h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;border-top:1px solid var(--fg);padding-top:12px;margin-bottom:6px}
+.pcol .pn{font:300 64px/.8 var(--disp);color:var(--sig)}
+.pcol .pl{color:var(--line)}
+.pcol h3 i{font:500 18px/1 var(--disp);color:var(--mute)}
+.pcol ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--sig)}
+.pcol li{position:relative;padding:14px 0 6px}
+.pcol li::before{content:"";position:absolute;left:-14px;top:26px;width:10px;height:1px;background:var(--sig)}
+.who b{font-weight:900;margin-inline-end:.5em}.who span{font:500 18px/1 var(--disp);color:var(--mute)}
+.role{display:inline-block;font:900 12px/1 var(--sans);letter-spacing:.03em;color:var(--sig);border:1px solid var(--sig);padding:4px 6px;margin:6px 0 4px}
+.pcol li p:last-child{font-size:15px;line-height:1.75}
+
+/* 照片：放進 img/ 才會出現，一律灰階 */
+.photo{margin:0}
+.photo .pf{overflow:hidden}
+.photo img,.portrait img{filter:grayscale(1) contrast(1.05)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo:not(.wide){max-width:min(100%,560px)}
+.photo figcaption,.portrait figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+
+/* 名演奏版本：一份錄音一個按鈕 */
+.recs{border-top:1px solid var(--fg);padding-top:20px}
+.recs>h3{font:var(--thin) clamp(25px,2.4vw,38px)/1.45 var(--sans)}
+.rec-g{display:grid;gap:40px 24px;margin-top:24px}
+@media(min-width:1024px){.rec-g{grid-template-columns:1fr 1fr}}
+.rec-g h4{display:flex;gap:.6em;align-items:baseline;margin-bottom:10px}.rec-g h4 span{font:500 20px/1 var(--disp);color:var(--mute)}
+.rec{display:grid;grid-template-columns:104px 1fr auto;gap:4px 16px;align-items:start;padding:16px 14px;border:1px solid var(--fg);margin-top:-1px;text-decoration:none;color:var(--fg);transition:background .18s ease-out,color .18s ease-out,transform .18s ease-out}
+.rec b{font:300 40px/.9 var(--disp);grid-row:1/3}
+.rec .rp{display:flex;flex-wrap:wrap;gap:0 .6em;align-items:baseline}
+.rec strong{font-weight:900}
+.rec i{font:500 19px/1 var(--disp)}
+.rec small{flex-basis:100%;color:var(--mute);font-size:14px}
+.rec .rn{grid-column:2;font-size:15px;line-height:1.7}
+.rec .go{grid-column:3;grid-row:1;font:500 19px/1 var(--disp);white-space:nowrap}
+.rec:hover{background:var(--fg);color:var(--bg)}.rec:hover small{color:inherit}
+.rec:active{transform:translate(2px,2px)}
+.src-n{margin-top:10px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.rec{grid-template-columns:64px 1fr}.rec .go{grid-column:2;grid-row:auto}.rec b{font-size:30px}}
+
+/* Rev 03 · 照片 Photos */
+.photo figcaption span[lang],.portrait figcaption span[lang]{margin-left:.5em;font-family:var(--sans);letter-spacing:.02em}
+.photo.nat img{aspect-ratio:auto;height:auto}
+.photo.duo .pf{display:flex;gap:12px;align-items:flex-start}
+.photo.duo img{flex:var(--r) 1 0;min-width:0;width:auto;aspect-ratio:auto;height:auto}
+.pair{display:flex;gap:24px;align-items:flex-start;margin-top:clamp(40px,6vw,80px)}
+.pair>.photo{flex:var(--r) 1 0;min-width:0;max-width:none}
+.pair img{aspect-ratio:auto;height:auto}
+.act-g>.photo{margin-top:clamp(32px,4vw,56px)}
+@media(min-width:1024px){.act-g>.photo{grid-column:6/13}}
+@media(max-width:767px){.pair{flex-direction:column}.pair>.photo{flex:none;width:100%}}
+
+/* Rev 03 · 聆聽按鈕：聽這裡、你可能早就聽過 */
+.lis-g{display:grid;gap:0;margin-top:14px;max-width:760px}
+.lis{display:grid;grid-template-columns:40px 1fr auto;gap:2px 14px;align-items:center;padding:12px 14px;border:1px solid var(--fg);margin-top:-1px;text-decoration:none;color:var(--fg);transition:background .18s ease-out,color .18s ease-out,transform .18s ease-out}
+.lis .lp{font-size:15px;color:var(--sig);justify-self:center}
+.lis .lt{display:grid;gap:2px}
+.lis strong{font-weight:900;font-size:16px}
+.lis small{color:var(--mute);font-size:14px;line-height:1.6}
+.lis .go{font:500 19px/1 var(--disp);white-space:nowrap}
+.lis:hover{background:var(--fg);color:var(--bg)}.lis:hover small,.lis:hover .lp{color:inherit}
+.lis:active{transform:translate(2px,2px)}
+.ear .src-n{margin-top:10px}
+@media(max-width:600px){.lis{grid-template-columns:28px 1fr}.lis .go{grid-column:2}}
+.glossary dt b{font-size:clamp(19px,1.35vw,22px)}
+.glossary dt span{font-size:24px}
+.ear b{font-weight:900;font-size:clamp(17px,1.25vw,19px)}
+.act-g>.prose{align-content:start}

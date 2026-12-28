@@ -1,0 +1,102 @@
+/* ==========================================================
+   base.css　色彩、字體、文字層級、共用元件
+   PRÆG · Display＋Data · R0 · 銅鏽
+   ========================================================== */
+@property --p  { syntax:"<number>"; inherits:true; initial-value:1 }   /* 圖表進度 0→1，motion.js 會改它 */
+
+:root{
+  color-scheme:light;
+  --paper:#F3F1EC; --haze:#E4E2DD; --lead:#A8A6A1; --graphite:#5A5855; --ink:#161616;
+  --verdigris:#1F6B52;          /* 訊號色：青銅鐘氧化後的銅鏽 */
+  --verdigris-60:#74A190;       /* 同一色的 60% 階，用在墨底上 */
+
+  /* 字體只有三套
+     Imbue      英文大標、數字：瘦高，粗細對比極強，字重 100–900
+     Archivo    英文小字、內文裡的數字
+     昭源黑體    中文：200 放大用，900 縮小用，內文 400 */
+  --disp:"Rach Imbue","Imbue","Rach Hei","Chiron Hei HK","Noto Sans TC",sans-serif;   /* 後面只接黑體，中文不會掉回明體 */
+  --zh:"Rach Hei","Chiron Hei HK","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --sans:"Rach Archivo","Archivo",var(--zh);
+  --thin:260;                   /* 細字：手機稍微加一點重量，大螢幕用最細的 200 */
+  --gut:clamp(20px,5vw,96px);
+  --bar:60px;
+}
+/* 每個區塊只決定底色，其他顏色跟著換 */
+.paper,.bar[data-ground=paper]{--bg:var(--paper);--fg:var(--ink);--mute:var(--graphite);--sig:var(--verdigris);--line:var(--lead);--on-sig:#fff}
+.haze,.bar[data-ground=haze]{--bg:var(--haze);--fg:var(--ink);--mute:#4d4b48;--sig:var(--verdigris);--line:var(--lead);--on-sig:#fff}
+.ink,.bar[data-ground=ink]{--bg:var(--ink);--fg:var(--paper);--mute:#B9B7B1;--sig:var(--verdigris-60);--line:#5A5855;--on-sig:var(--ink)}
+.paper,.haze,.ink{background:var(--bg) url(../img/grain.png);color:var(--fg)}
+
+i{font-style:normal}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--bar) + 24px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.9 var(--sans);letter-spacing:.02em;
+  text-autospace:normal;line-break:strict;text-wrap:pretty;overflow-x:clip}
+h1,h2,h3,h4,p,dl,dd,ol,figure{margin:0;padding:0}
+ol{list-style:none}
+img,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--sig,var(--verdigris));outline-offset:3px}
+
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--gut)}
+section{padding-block:clamp(88px,12vw,176px);overflow-x:clip}     /* 動態可以衝出畫面，但不能把手機撐寬 */
+
+/* ---- 文字層級 ----
+   .en     英文大標　Imbue，JS 會放大到剛好滿一行
+   .zh     中文次標　200，大
+   .thin   內文裡的重點句　200，大
+   .kick b、h3、h4   中文小標　900，小 */
+h1,h2,h3,h4{font-weight:400}
+.en{font:500 clamp(64px,17vw,220px)/.94 var(--disp);letter-spacing:-.012em;white-space:nowrap;margin-inline-start:-.02em;padding-bottom:.06em}
+.en .l{display:inline-block}
+.en.two .l{display:block}
+.zh{font:var(--thin) clamp(26px,3.3vw,54px)/1.45 var(--sans);letter-spacing:.01em;margin-top:clamp(10px,1.2vw,20px)}
+.thin{font:var(--thin) clamp(25px,2.5vw,40px)/1.5 var(--sans)!important;letter-spacing:.01em;text-wrap:balance}
+h3{font:900 clamp(17px,1.25vw,20px)/1.6 var(--sans);letter-spacing:.04em}
+h4{font:900 17px/1.6 var(--sans);letter-spacing:.03em}
+.lead{font-size:clamp(19px,1.6vw,23px);line-height:1.8}
+.no{font:500 14px/1.6 var(--sans);font-variation-settings:"wdth" 122;letter-spacing:.02em}
+.kick{font-size:16px;line-height:1.6;display:flex;flex-wrap:wrap;gap:0 1em;margin-bottom:clamp(8px,1vw,16px)}
+.kick b{font-weight:900;letter-spacing:.04em}
+.kick span{color:var(--mute);font-variation-settings:"wdth" 122;font-size:15px}
+.note,small{font-size:14px;line-height:1.75;color:var(--mute)}
+.nb{white-space:nowrap}
+:is(.zh,.thin,.thesis,.hl,.hint,.ln,.cbell,h3) .nb{display:inline-block;white-space:normal}      /* 不拆開的詞組：日期、書名、數字加單位 */
+.note,small{font-size:14px;line-height:1.75;color:var(--mute)}
+
+/* 來源小數字 */
+sup{font:400 12px/1 var(--sans);vertical-align:.45em;margin-inline-start:.15em}
+sup a{color:var(--mute);text-decoration:none;padding:.35em .12em}
+sup a:hover{color:var(--sig);text-decoration:underline}
+
+.tag{display:inline-block;font:900 13px/1 var(--sans);letter-spacing:.03em;padding:6px 9px;border:1px solid var(--fg);white-space:nowrap}
+.tag.solid{background:var(--fg);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font:900 15px/1 var(--sans);letter-spacing:.05em;
+  color:var(--fg);background:none;border:1px solid var(--fg);border-radius:0;text-decoration:none;cursor:pointer;
+  transition:background .18s ease-out,color .18s ease-out,transform .18s ease-out}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn:active{transform:translate(2px,2px)}      /* 壓入：像壓進紙面 */
+.skip{position:fixed;top:-60px;left:8px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 16px}
+.skip:focus{top:8px}
+
+@media(min-width:768px){:root{--thin:200}}
+
+/* Rev 03　斷行：段落連成一段，不留孤字；標題每行等長 */
+p,li,dd,figcaption,.note{text-wrap:pretty}
+h1,h2,h3,h4,.zh,.thin,.ln,.hl,.thesis{text-wrap:balance}
+
+/* Rev 03 · 斷行：依詞組換行（逗號、句號、空格才換），放不下才拆字；日期和數字用不斷行空格黏住單位 */
+html{word-break:keep-all;overflow-wrap:break-word}
+code,pre,.go{word-break:normal}
+
+/* Rev 03 · 標題層級加大 */
+h3{font-size:clamp(19px,1.5vw,23px)}
+h4{font-size:clamp(19px,1.35vw,22px)}
+.kick{font-size:clamp(19px,1.55vw,24px);color:var(--sig)}
+.kick b{color:var(--sig)}
+.kick span{color:var(--sig);font-size:.82em}
+
+/* Rev 03 · 深度標籤：入門是銅鏽色框線，進階是銅鏽色底白字 */
+.tag{color:var(--sig);border-color:var(--sig)}
+.tag.solid{background:var(--verdigris);border-color:var(--verdigris);color:#fff}

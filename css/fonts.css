@@ -1,0 +1,9 @@
+/* ==========================================================
+   fonts.css　字體檔就在 css/fonts/，沒有網路也能看
+   都是 SIL Open Font License 開源字體，可商用
+   中文檔只收了網站用到的字。之後改文案用到新字時，
+   會自動改用 Google Fonts 上完整的昭源黑體補上。
+   ========================================================== */
+@font-face{font-family:"Rach Imbue";src:url(fonts/imbue.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Rach Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Rach Hei";src:url(fonts/chiron-hei-subset.woff2) format("woff2");font-weight:200 900;font-display:swap}

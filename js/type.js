@@ -17,16 +17,7 @@ function fit(h) {
 const HEAD = 500;
 if (!quiet) heads.forEach(h => {
   h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-  h.querySelectorAll('.l').forEach(l => {
-    const words = l.textContent.split(' ');
-    l.textContent = '';
-    words.forEach((w, i) => {
-      if (i) l.append(' ');
-      const wd = document.createElement('span'); wd.className = 'wd'; wd.setAttribute('aria-hidden', 'true');
-      [...w].forEach(c => { const ch = document.createElement('i'); ch.className = 'ch'; ch.textContent = c; wd.append(ch); });
-      l.append(wd);
-    });
-  });
+  h.querySelectorAll('.l').forEach(l => l.innerHTML = l.textContent.split(' ').map(w => `<span class="wd" aria-hidden="true">${[...w].map(c => `<i class="ch">${c}</i>`).join('')}</span>`).join(' '));
 });
 const fitAll = () => heads.forEach(fit);
 fitAll(); document.fonts?.load('500 100px "Rach Imbue"').then(fitAll);
@@ -51,9 +42,7 @@ if (!quiet && matchMedia('(hover:hover)').matches) heads.forEach(h => {
 
 /* ---- 首頁的名字 ---- */
 const nameEl = document.querySelector('.name'), WORD = nameEl.textContent, SLICES = 13;
-const mkName = (cls, hidden) => { const e = document.createElement('span'); e.className = cls; if (hidden) e.setAttribute('aria-hidden', 'true'); e.textContent = WORD; return e; };
-nameEl.textContent = '';
-nameEl.append(mkName('sr', false), ...Array.from({ length: SLICES }, () => mkName('sl', true)));
+nameEl.innerHTML = `<span class="sr">${WORD}</span>` + Array.from({ length: SLICES }, () => `<span class="sl" aria-hidden="true">${WORD}</span>`).join('');
 const sl = [...nameEl.querySelectorAll('.sl')], pos = sl.map(() => 0), vel = sl.map(() => 0);
 function fitName() {
   nameEl.style.fontSize = '100px'; const r = document.createRange(); r.selectNodeContents(sl[0]);

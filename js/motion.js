@@ -53,7 +53,7 @@ gsap.matchMedia().add({ on: '(prefers-reduced-motion:no-preference)', wide: '(pr
   /* 肖像：71 條線，和首頁那口鐘一樣。線越捲越粗，最後合成一張臉 */
   $$('.bust').forEach(f => {
     const m = f.querySelector('.lines'), s = { q: .16 }, put = () => { m.classList.toggle('on', s.q < .995); m.style.setProperty('--q', s.q.toFixed(3)); }; put();
-    gsap.to(s, { q: 1, ease: 'power1.in', onUpdate: put, scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 14%', scrub: .5 } });
+    gsap.to(s, { q: 1, ease: 'power1.in', onUpdate: put, scrollTrigger: { trigger: f, start: 'top 92%', end: 'top 34%', scrub: .5 } });
     stop.push(() => m.classList.remove('on'));
   });
 

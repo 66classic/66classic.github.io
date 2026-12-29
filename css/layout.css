@@ -266,25 +266,31 @@ tbody th{font-weight:900;font-size:17px}
 .ear b{font-weight:900;font-size:clamp(17px,1.25vw,19px)}
 .act-g>.prose{align-content:start}
 
-/* Rev 06 · 第二屏的肖像：一整個畫面高，貼齊右緣。沒放照片時，這一屏維持原來的大標 */
-.plate-t{max-width:1440px;margin-inline:auto;padding-inline:var(--gut)}
+/* Rev 07 · 第二屏的肖像：高度是畫面的 2/3，等比，四周留白。
+   大標加中文次標排成一塊，寬度一樣，上下和照片切齊。沒放照片時維持原來的大標 */
 .bust[hidden]{display:none}
-.bust .lines{overflow:hidden}
-.bust img{width:100%;height:auto;max-height:88svh;aspect-ratio:1176/1492;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05)}
-.bust figcaption{margin-top:12px;padding-inline:var(--gut);font-size:14px;line-height:1.7;color:var(--mute)}
+.bust{margin-top:clamp(20px,4vw,32px)}
+.bust .lines{overflow:hidden;width:66.67vw}
+.bust img{width:100%;height:auto;aspect-ratio:1176/1492;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05)}
+.bust figcaption{display:grid;grid-template-columns:auto 1fr;gap:0 16px;margin-top:12px;font-size:14px;line-height:1.7;color:var(--mute)}
 .bust figcaption b{font-weight:900;color:var(--fg)}
+.has-photo .plate .zh{margin-top:clamp(28px,4vw,40px)}
 .bust .lines.on{                                       /* --q 0→1：每條線從髮絲長到滿 */
   --s:calc(100%/71);
   -webkit-mask:repeating-linear-gradient(#000 0 calc(var(--q)*var(--s)),#0000 calc(var(--q)*var(--s)) var(--s));
   mask:repeating-linear-gradient(#000 0 calc(var(--q)*var(--s)),#0000 calc(var(--q)*var(--s)) var(--s))}
-.intro.has-photo{padding-top:0}
-@media(max-width:1023px){.has-photo .plate-t{margin-top:clamp(40px,8vw,72px)}}
+@media(min-width:600px){
+  .bust{display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:end}
+  .bust .lines{width:min(61vw,46svh)}
+  .bust figcaption{grid-template-columns:1fr;margin:0 0 -.4em}
+}
 @media(min-width:1024px){
-  .hero:has(+ .has-photo){min-height:max(680px,calc(100svh - 56px))}      /* 第一屏底下露出一點線條 */
-  .has-photo .plate{--edge:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)));--ph:calc(100svh - var(--bar));
-    display:grid;grid-template-columns:minmax(0,1fr) clamp(44vw,calc(var(--ph)*1176/1492),54vw);column-gap:clamp(32px,4vw,72px)}
-  .has-photo .plate-t{grid-area:1/1;width:100%;margin:0;padding:0 0 0 var(--edge);align-self:end;padding-bottom:36px}
-  .has-photo .bust{grid-area:1/2}
-  .bust img{width:100%;height:var(--ph);min-height:560px;max-height:none;aspect-ratio:auto}
-  .bust figcaption{padding-inline:0 var(--gut)}
+  .has-photo .plate{--ph:max(360px,calc((100svh - var(--bar))*2/3));--pw:calc(var(--ph)*1176/1492);
+    display:grid;grid-template-columns:min(calc(var(--ph)*.96),calc(100% - var(--pw) - 256px)) minmax(0,1fr);column-gap:64px}
+  .has-photo .plate-h{grid-area:1/1;align-self:start}
+  .has-photo .plate .en{margin-top:-.12em;padding:0}
+  .has-photo .plate .zh{grid-area:1/1;align-self:end;margin:0 0 -.26em;font-size:var(--zw,40px);white-space:nowrap}
+  .bust{grid-area:1/2;grid-template-columns:var(--pw) minmax(0,1fr);column-gap:32px;margin:0}
+  .bust .lines{width:auto}
+  .bust img{height:var(--ph)}
 }

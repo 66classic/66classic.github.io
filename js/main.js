@@ -58,7 +58,7 @@ menu.querySelectorAll('.b').forEach(b => b.addEventListener('pointerdown', () =>
 /* 3. 照片：把檔案放進 img/，檔名對了就會取代線刻圖 */
 document.querySelectorAll('img[data-photo]').forEach(img => {
   const p = new Image();
-  p.onload = () => { img.src = p.src; img.classList.add('is-photo'); const f = img.closest('figure[hidden]'); if (f) f.hidden = false; ScrollTrigger.refresh(); };
+  p.onload = () => { img.src = p.src; img.classList.add('is-photo'); const f = img.closest('figure[hidden]'); if (f) { f.hidden = false; if (f.matches('.bust')) { f.closest('section').classList.add('has-photo'); fitAll(); } } ScrollTrigger.refresh(); };
   p.src = img.dataset.photo;
 });
 

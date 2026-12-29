@@ -9,7 +9,7 @@
 .logo .mark{height:46px;width:auto;overflow:visible}
 .logo span{font:560 30px/1 var(--disp);letter-spacing:.005em}
 .mark g[class]{transition:fill .5s ease-out}
-.mark g.lit{fill:var(--sig)}
+.mark g.s0,.mark g.lit{fill:var(--sig)}      /* 第一段一直是綠的，其他四段走到那一章才亮 */
 .mark.ring g[class]{animation:shear 1.5s cubic-bezier(.3,0,.3,1) both}
 .mark.ring .s1{animation-delay:.03s}.mark.ring .s2{animation-delay:.06s}.mark.ring .s3{animation-delay:.09s}.mark.ring .s4{animation-delay:.12s}
 .mark.ring .cl{animation:clap 1.5s cubic-bezier(.3,0,.3,1) both}

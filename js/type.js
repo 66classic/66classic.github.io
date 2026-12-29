@@ -10,9 +10,9 @@ function fit(h) {
   const box = getComputedStyle(h.parentNode), W = h.parentNode.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight); if (!(W > 0)) return;
   const L = [...h.querySelectorAll('.l')];
   h.classList.remove('two'); h.style.fontSize = '100px';
-  const w = L.map(l => l.getBoundingClientRect().width), one = W / (w.reduce((a, b) => a + b, 0) + (L.length - 1) * 21) * 97, two = L.length > 1 && one < 118;
+  const w = L.map(l => l.getBoundingClientRect().width), one = W / (w.reduce((a, b) => a + b, 0) + (L.length - 1) * 21) * 97, side = innerWidth > 1023 && h.closest('.has-photo .plate-t'), two = L.length > 1 && (one < 118 || side);
   h.classList.toggle('two', two);
-  h.style.fontSize = Math.min(two ? W / Math.max(...w) * 97 : one, innerHeight * (two ? .27 : .42), 430) + 'px';
+  h.style.fontSize = Math.min(two ? W / Math.max(...w) * 97 : one, innerHeight * (side ? .36 : two ? .27 : .42), 430) + 'px';
 }
 const HEAD = 500;
 if (!quiet) heads.forEach(h => {

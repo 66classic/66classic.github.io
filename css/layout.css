@@ -265,3 +265,26 @@ tbody th{font-weight:900;font-size:17px}
 .glossary dt span{font-size:24px}
 .ear b{font-weight:900;font-size:clamp(17px,1.25vw,19px)}
 .act-g>.prose{align-content:start}
+
+/* Rev 06 · 第二屏的肖像：一整個畫面高，貼齊右緣。沒放照片時，這一屏維持原來的大標 */
+.plate-t{max-width:1440px;margin-inline:auto;padding-inline:var(--gut)}
+.bust[hidden]{display:none}
+.bust .lines{overflow:hidden}
+.bust img{width:100%;height:auto;max-height:88svh;aspect-ratio:1176/1492;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05)}
+.bust figcaption{margin-top:12px;padding-inline:var(--gut);font-size:14px;line-height:1.7;color:var(--mute)}
+.bust figcaption b{font-weight:900;color:var(--fg)}
+.bust .lines.on{                                       /* --q 0→1：每條線從髮絲長到滿 */
+  --s:calc(100%/71);
+  -webkit-mask:repeating-linear-gradient(#000 0 calc(var(--q)*var(--s)),#0000 calc(var(--q)*var(--s)) var(--s));
+  mask:repeating-linear-gradient(#000 0 calc(var(--q)*var(--s)),#0000 calc(var(--q)*var(--s)) var(--s))}
+.intro.has-photo{padding-top:0}
+@media(max-width:1023px){.has-photo .plate-t{margin-top:clamp(40px,8vw,72px)}}
+@media(min-width:1024px){
+  .hero:has(+ .has-photo){min-height:max(680px,calc(100svh - 56px))}      /* 第一屏底下露出一點線條 */
+  .has-photo .plate{--edge:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)));--ph:calc(100svh - var(--bar));
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(44vw,calc(var(--ph)*1176/1492),54vw);column-gap:clamp(32px,4vw,72px)}
+  .has-photo .plate-t{grid-area:1/1;width:100%;margin:0;padding:0 0 0 var(--edge);align-self:end;padding-bottom:36px}
+  .has-photo .bust{grid-area:1/2}
+  .bust img{width:100%;height:var(--ph);min-height:560px;max-height:none;aspect-ratio:auto}
+  .bust figcaption{padding-inline:0 var(--gut)}
+}

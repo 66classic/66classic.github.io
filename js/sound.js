@@ -53,6 +53,14 @@ const Sound = (() => {
     return w;
   }
 
+  /* 木頭：幾個互不相干的頻率一起響、馬上停，所以聽得出敲擊，聽不出音高。
+     三種略有不同，連續按才不會像機器 */
+  function woodWave(k, sr) {
+    const t = [1, .93, 1.08][k], w = render([[412 * t, 1, .11], [687 * t, .8, .085], [1130 * t, .6, .06], [1846 * t, .38, .04], [2970 * t, .2, .025], [168 * t, .5, .09]], .2, sr, .0006);
+    let lp = 0; for (let i = 0; i < sr * .02; i++) { lp += (Math.random() * 2 - 1 - lp) * .5; w[i] += lp * .5 * Math.exp(-i / (sr * .0028)); }
+    return w;
+  }
+
   let ctx, dry, wet; const cache = {};
   function start() {
     if (!ctx) {
@@ -76,12 +84,12 @@ const Sound = (() => {
     } catch { /* 沒有聲音也不影響閱讀 */ }
   }
   return {
-    waves: { bellWave, pianoWave, TONES },
+    waves: { bellWave, pianoWave, woodWave, TONES },
     start: () => { try { start(); } catch {} },
     has: t => t in TONES,
     bell(tone = 'top', vol = .5) { const t = TONES[tone] || TONES.top; play('b' + tone, sr => bellWave(t, sr), vol * (t.far ? .35 : .75), t.far ? 1.6 : .55); },
     piano(m, vol = .5) { play('p' + m, sr => pianoWave(m, sr), vol * .7, .32); },
-    thud() { play('thud', sr => render([[92, 1, .07], [141, .5, .05], [310, .25, .03]], .16, sr, .001), .28, .1); }   // 無聲鍵盤：只有木頭聲
+    thud() { const k = Math.floor(Math.random() * 3); play('thud' + k, sr => woodWave(k, sr), .95, .16); }   // 無聲鍵盤：只有木頭聲
   };
 })();
 if (typeof module !== 'undefined') module.exports = Sound;

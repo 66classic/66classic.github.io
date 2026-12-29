@@ -57,33 +57,27 @@ FIG.slope = cross([[1, '第一號'], [2, '第二號'], [3, '第三號'], [4, '�
 
 /* Fig. 06　無聲鍵盤：船身就是鍵盤，海浪每一格重畫 */
 FIG.ship = (W, s) => {
-  const h = Math.max(290, Math.min(W * .4, 620)), k0 = Math.min(1.5 * s, W / 760, (h - 40) / 330) * (W < 600 ? 1.45 : 1), q = Math.min(k0, W * .84 / 600); let keys = '', o = '';
-  for (let i = 1; i < 27; i++) keys += `<path class="l" stroke-width="1.2" d="M${-280 + i * 20.6} 0V96"/>`;
+  const h0 = Math.max(290, Math.min(W * .4, 620)), sky = W < 600 ? 0 : 58 * s, h = h0 + sky, k0 = Math.min(1.5 * s, W / 760, (h0 - 40) / 330) * (W < 600 ? 1.45 : 1), q = Math.min(k0, W * .84 / 600); let keys = '', o = '';
+  for (let i = 1; i < 27; i++) keys += `<path class="l" pointer-events="none" stroke-width="1.2" d="M${-280 + i * 20.6} 0V96"/>`;
   for (let i = 0; i < 27; i++) keys = `<rect data-m="0" fill="transparent" x="${-280 + i * 20.6}" y="-4" width="20.6" height="102"/>` + keys;
   for (let i = 0; i < 26; i++) if ([0, 1, 3, 4, 5].includes(i % 7)) keys += `<rect class="k" data-m="1" x="${-280 + (i + 1) * 20.6 - 6.5}" y="0" width="13" height="52"/>`;
   let win = ''; for (let i = 0; i < 15; i++) win += `<circle class="k" cx="${-132 + i * 19}" cy="-20" r="3"/>`;
   let smoke = ''; [[-52, 0], [44, 26]].forEach(([x, z]) => { for (let i = 0; i < 6; i++) smoke += `<path class="l" stroke-width="${3.4 - i * .45}" stroke-linecap="round" d="M${x + 24 + i * 15} ${-146 - i * 7}h${54 + i * 17 - z * .5}"/>`; });
   const fun = x => `<path class="bgf l" stroke-width="2.4" style="fill:var(--bg)" d="M${x} -62L${x + 9} -140H${x + 41}L${x + 34} -62Z"/><path class="s" d="M${x + 5.8} -112L${x + 8} -130H${x + 40}L${x + 38.6} -112Z"/>`;
-  o += `<g class="sea"></g><g class="boat" data-k="${q}"><g>${smoke}<path class="l" stroke-width="1.4" d="M-206 0V-168M196 0V-156M-206 -162L-284 -6M-206 -162L-150 -40M196 -150L262 -4M196 -150L150 -40M-206 -162L196 -150"/>${fun(-62)}${fun(34)}<path class="l" style="fill:var(--bg)" stroke-width="2.4" d="M-108 -38V-62H126V-38M-150 0V-38H168V0"/>${win}<clipPath id="hull"><path d="M-300 -6L278 0L262 62Q258 96 232 96H-236Q-258 96 -268 66Z"/></clipPath><path style="fill:var(--bg)" d="M-300 -6L278 0L262 62Q258 96 232 96H-236Q-258 96 -268 66Z"/><g clip-path="url(#hull)">${keys}</g><path class="l" stroke-width="3.4" stroke-linejoin="round" d="M-300 -6L278 0L262 62Q258 96 232 96H-236Q-258 96 -268 66Z"/></g></g><g class="sea2"></g>`;
+  o += `<g class="sea"></g><g class="boat" data-k="${q}" data-y="${h0 * .74 + sky}"><g>${smoke}<path class="l" stroke-width="1.4" d="M-206 0V-168M196 0V-156M-206 -162L-284 -6M-206 -162L-150 -40M196 -150L262 -4M196 -150L150 -40M-206 -162L196 -150"/>${fun(-62)}${fun(34)}<path class="l" style="fill:var(--bg)" stroke-width="2.4" d="M-108 -38V-62H126V-38M-150 0V-38H168V0"/>${win}<clipPath id="hull"><path d="M-300 -6L278 0L262 62Q258 96 232 96H-236Q-258 96 -268 66Z"/></clipPath><path style="fill:var(--bg)" d="M-300 -6L278 0L262 62Q258 96 232 96H-236Q-258 96 -268 66Z"/><g clip-path="url(#hull)">${keys}</g><path class="l" pointer-events="none" stroke-width="3.4" stroke-linejoin="round" d="M-300 -6L278 0L262 62Q258 96 232 96H-236Q-258 96 -268 66Z"/></g></g><g class="sea2" pointer-events="none"></g>`;
   o += T(0, 28 * s, '← New York', { z: 34 * s, c: 'im', w: 500 }) + T(W, 28 * s, 'Europe', { a: 'end', z: 34 * s, c: 'im', w: 500 });
-  o += `<g class="hushed">${T(W / 2, (W < 600 ? 66 : 28) * s, '沒有聲音。', { a: 'middle', z: 24 * s, w: 200 })}</g>`;
+  /* 按下船上的琴鍵時出現：先說沒聲音，再說為什麼 */
+  const hy = (W < 600 ? 62 : 26) * s;
+  o += `<g class="hushed">${T(W / 2, hy, '沒有聲音。', { a: 'middle', z: 24 * s, w: 200 })}${T(W / 2, hy + 27 * s, '當年他在船上練的，就是無聲鍵盤。', { a: 'middle', z: 15 * s, w: 900 })}</g>`;
   return [h, o];
 };
-const SVG_NS = 'http://www.w3.org/2000/svg', seaRows = new WeakMap();
 function sail(plot, time) {
   const svg = plot.querySelector('svg'); if (!svg) return;
-  const W = +svg.dataset.w, h = +svg.dataset.h, p = Math.min(1, Math.max(0, plot.parentNode.classList.contains('staged') ? .5 : ship.p)), y0 = h * .74, n = 11;
+  const W = +svg.dataset.w, h = +svg.dataset.h, p = Math.min(1, Math.max(0, plot.parentNode.classList.contains('staged') ? .5 : ship.p)), y0 = +svg.querySelector('.boat').dataset.y, n = 11;
   const wave = (i, x) => Math.sin(x / (46 + i * 9) + time * (1.1 - i * .05) + i * 1.9) * (3 + i * .9) + Math.sin(x / 23 + time * .7 + i) * 1.4;
-  let rows = seaRows.get(svg);
-  if (!rows) {
-    rows = [];
-    for (let i = 0; i < n; i++) {
-      const el = document.createElementNS(SVG_NS, 'path'); el.setAttribute('class', 'l'); el.setAttribute('stroke-width', (1 + i * .32).toFixed(2));
-      svg.querySelector(i < 3 ? '.sea' : '.sea2').append(el); rows.push(el);
-    }
-    seaRows.set(svg, rows);
-  }
-  for (let i = 0; i < n; i++) { const y = y0 + i * (h - y0) / n + 2; let d = ''; for (let x = 0; x <= W; x += 10) d += (x ? 'L' : 'M') + x + ' ' + (y + wave(i, x)).toFixed(1); rows[i].setAttribute('d', d); }
+  let a = '', b = '';
+  for (let i = 0; i < n; i++) { const y = y0 + i * (h - y0) / n + 2; let d = ''; for (let x = 0; x <= W; x += 10) d += (x ? 'L' : 'M') + x + ' ' + (y + wave(i, x)).toFixed(1); const q = `<path class="l" stroke-width="${(1 + i * .32).toFixed(2)}" d="${d}"/>`; i < 3 ? a += q : b += q; }
+  svg.querySelector('.sea').innerHTML = a; svg.querySelector('.sea2').innerHTML = b;
   const boat = svg.querySelector('.boat'), k = +boat.dataset.k, half = 300 * k, x = W - half - (W - 2 * half) * p;
   boat.setAttribute('transform', `translate(${x.toFixed(1)} ${(y0 - 72 * k + wave(2, x) * .8).toFixed(1)}) rotate(${(Math.sin(time * .8) * 1.1).toFixed(2)}) scale(${k})`);
 }
@@ -157,7 +151,7 @@ FIG.hand = (W, s) => {
 
 /* 圖裡的琴鍵可以按：手的圖有聲音，船上的沒有 */
 Keys.wire(document.querySelector('#fig-hand .plot'), m => Sound.piano(m, .62));
-Keys.wire(document.querySelector('#fig-ship .plot'), (m, t) => { Sound.thud(); const q = t.closest('svg').querySelector('.hushed'); q.classList.add('on'); clearTimeout(q.t); q.t = setTimeout(() => q.classList.remove('on'), 1100); });
+Keys.wire(document.querySelector('#fig-ship .plot'), (m, t) => { Sound.thud(); const q = t.closest('svg').querySelector('.hushed'); q.classList.add('on'); clearTimeout(q.t); q.t = setTimeout(() => q.classList.remove('on'), 4500); });
 
 /* 畫圖與重畫 */
 function render(fig) {
@@ -166,9 +160,7 @@ function render(fig) {
   const room = fig.classList.contains('staged') ? Math.max(180, plot.clientHeight - 8) : Infinity;
   let W = cw, h, inner, s;
   for (let i = 0; i < 6; i++) { s = Math.max(1, Math.min(2.2, W / 960)); [h, inner] = fn(W, s); if (h <= room) break; W *= Math.max(.5, room / h) * .99; }
-  const doc = new DOMParser().parseFromString(`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${h}" data-w="${W}" data-h="${h}" style="width:${W}px;height:${h}px;margin-inline:auto" aria-hidden="true">${inner}</svg>`, 'image/svg+xml');
-  if (doc.querySelector('parsererror')) return;
-  plot.replaceChildren(document.importNode(doc.documentElement, true));
+  plot.innerHTML = `<svg viewBox="0 0 ${W} ${h}" data-w="${W}" data-h="${h}" style="width:${W}px;height:${h}px;margin-inline:auto" aria-hidden="true">${inner}</svg>`;
   if (fig.dataset.fig === 'ship') sail(plot, performance.now() / 1000);
 }
 const plots = document.querySelectorAll('.fig .plot'), widths = new WeakMap();
